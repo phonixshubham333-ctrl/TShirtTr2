@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unisex Cotton T-Shirt Designer</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <!-- Animation -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <style>
+      body {
+        background-color: #f9fafb;
+        overflow-x: hidden;
+      }
+
+      .btn-purple {
+        background: #6d28d9;
+        color: #fff;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-align: center;
+      }
+      .btn-purple:hover {
+        background: #5b21b6;
+        transform: translateY(-1px);
+        box-shadow: 0px 8px 18px rgba(109, 40, 217, 0.3);
+      }
+
+      .card-animate {
+        transition: all 0.3s ease;
+      }
+      .card-animate:hover {
+        box-shadow: 0 8px 25px rgba(109, 40, 217, 0.2);
+        transform: translateY(-5px);
+      }
+
+      .tshirt-preview {
+        position: relative;
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        aspect-ratio: 3/4;
+        perspective: 1000px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+      }
+
+      .flip-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+      }
+      .flip-container.flip-active {
+        transform: rotateY(180deg);
+      }
+
+      .tshirt-side {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 12px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+      }
+
+      .uploaded-design {
+        position: absolute;
+        top: 25%;
+        left: 25%;
+        width: 50%;
+        height: 50%;
+        object-fit: contain;
+        cursor: move;
+        user-select: none;
+        touch-action: none;
+        transform-origin: center center;
+        border: none;
+      }
+
+      .resize-handle {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: #6d28d9;
+        border-radius: 50%;
+        bottom: 5px;
+        right: 5px;
+        cursor: nwse-resize;
+        z-index: 10;
+        display: none;
+      }
+      .resize-handle.visible {
+        display: block;
+      }
+
+      .color-circle {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid #ccc;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+      .color-circle:hover {
+        transform: scale(1.1);
+        border-color: #6d28d9;
+      }
+
+      .placeholder-box {
+        width: 100%;
+        min-height: 100px;
+        border: 2px dashed #a78bfa;
+        background-color: #f5f3ff;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        overflow: hidden;
+        padding: 10px;
+        margin-top: 15px;
+      }
+
+      .placeholder-box img {
+        width: 30%;
+        height: auto;
+        object-fit: contain;
+        margin: 5px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+      .placeholder-box img:hover {
+        transform: scale(1.05);
+      }
+
+      .action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        width: 100%;
+      }
+
+      @media (min-width: 768px) {
+        .action-buttons button {
+          flex: 1 1 30%;
+          max-width: 200px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .action-buttons button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 font-sans">
+    <div class="container py-5">
+      <div
+        class="bg-white p-5 rounded-xl shadow-md flex flex-col md:flex-row items-center justify-between gap-8 card-animate product-container"
+      >
+        <!-- Left Section -->
+        <div class="flex-1 flex flex-col items-center justify-center w-full">
+          <div class="tshirt-preview">
+            <div class="flip-container" id="flipContainer">
+              <!-- Front -->
+              <div
+                class="tshirt-side"
+                id="tshirtFront"
+                style="background-image: url('https://ik.imagekit.io/nyk7nt0gnr/Gemini_Generated_Image_3rqxfq3rqxfq3rqx.png')"
+              >
+                <img id="uploadedImageFront" class="uploaded-design hidden" />
+                <div id="resizeHandleFront" class="resize-handle"></div>
+              </div>
+
+              <!-- Back -->
+              <div
+                class="tshirt-side"
+                id="tshirtBack"
+                style="background-image: url('https://ik.imagekit.io/nyk7nt0gnr/Gemini_Generated_Image_eqq810eqq810eqq8.png'); transform: rotateY(180deg);"
+              >
+                <img id="uploadedImageBack" class="uploaded-design hidden" />
+                <div id="resizeHandleBack" class="resize-handle"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex gap-3 justify-center flex-wrap w-full">
+            <button class="btn btn-purple px-4 py-2 rounded-xl" id="flipBtn">
+              <i class="fa fa-sync me-2"></i> Flip
+            </button>
+          </div>
+
+          <div class="placeholder-box mt-4" id="imagePlaceholder">
+            <p class="text-gray-500 text-center w-full">
+              Upload up to 3 images for this side
+            </p>
+          </div>
+
+          <div class="mt-4 action-buttons">
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/*"
+              multiple
+              class="hidden"
+            />
+            <button class="btn btn-purple rounded-xl py-2" id="uploadBtn">
+              <i class="fa fa-upload me-2"></i> Upload Image
+            </button>
+            <button class="btn btn-purple rounded-xl py-2" id="addImageBtn">
+              <i class="fa fa-plus me-2"></i> Save Image
+            </button>
+            <button class="btn btn-purple rounded-xl py-2" id="addTextBtn">
+              <i class="fa fa-text-height me-2"></i> Add Text
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="flex-1 text-center md:text-left w-full">
+          <h2 class="text-2xl font-bold mb-2">Unisex Cotton T-Shirt</h2>
+          <p class="text-xl font-semibold mb-3 text-gray-700">$14.99</p>
+          <p class="text-gray-600 mb-4">
+            Upload your own design for each side of the T-shirt. Resize or move
+            freely!
+          </p>
+
+          <div class="mb-4">
+            <h3 class="font-semibold mb-2">Colors</h3>
+            <div class="flex justify-center md:justify-start gap-3 flex-wrap">
+              <div
+                class="color-circle"
+                style="background-color: white"
+                data-front="https://ik.imagekit.io/nyk7nt0gnr/Gemini_Generated_Image_8gnaac8gnaac8gna.png"
+                data-back="https://ik.imagekit.io/nyk7nt0gnr/Gemini_Generated_Image_79e0jp79e0jp79e0.png"
+              ></div>
+              <div
+                class="color-circle"
+                style="background-color: blue"
+                data-front="https://ik.imagekit.io/nyk7nt0gnr/blue_front.png"
+                data-back="https://ik.imagekit.io/nyk7nt0gnr/blue_back.png"
+              ></div>
+              <div
+                class="color-circle"
+                style="background-color: yellow"
+                data-front="https://ik.imagekit.io/nyk7nt0gnr/yellow_front.png"
+                data-back="https://ik.imagekit.io/nyk7nt0gnr/yellow_back.png"
+              ></div>
+              <div
+                class="color-circle"
+                style="background-color: grey"
+                data-front="https://ik.imagekit.io/nyk7nt0gnr/grey_front.png"
+                data-back="https://ik.imagekit.io/nyk7nt0gnr/grey_back.png"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="mb-4">
+            <h3 class="font-semibold mb-2">Size</h3>
+            <div class="flex justify-center md:justify-start gap-3 flex-wrap">
+              <button class="border rounded-md px-4 py-1 hover:bg-purple-100">
+                S
+              </button>
+              <button class="border rounded-md px-4 py-1 hover:bg-purple-100">
+                M
+              </button>
+              <button class="border rounded-md px-4 py-1 hover:bg-purple-100">
+                L
+              </button>
+              <button class="border rounded-md px-4 py-1 hover:bg-purple-100">
+                XL
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn-purple rounded-xl py-2 w-100 mt-3">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Description -->
+      <div class="bg-white mt-6 p-5 rounded-xl shadow-md card-animate">
+        <h3 class="text-xl font-bold mb-3 text-gray-800">
+          Product Description
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          This unisex cotton T-shirt is made from high-quality, breathable
+          fabric perfect for everyday wear. Customize it by uploading your own
+          artwork, brand logo, or design. You can preview both front and back
+          designs and adjust them freely before purchase.
+        </p>
+        <ul class="list-disc list-inside mt-3 text-gray-700">
+          <li>100% Soft Cotton Fabric</li>
+          <li>Available Sizes: S, M, L, XL</li>
+          <li>Customizable Front & Back Printing</li>
+          <li>Machine Wash Safe, No Color Fade</li>
+          <li>Comfort Fit — Perfect for All Genders</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden"
+      id="popupOverlay"
+    >
+      <div
+        class="bg-white rounded-xl p-6 shadow-lg text-center w-80 relative animate__animated animate__fadeInUp"
+      >
+        <h3 class="text-lg font-semibold mb-4">Contact Business Owner</h3>
+        <p class="text-gray-600 mb-5">Need help or want to place a custom order?</p>
+        <div class="flex justify-center gap-4">
+          <a
+            href="tel:+911234567890"
+            class="btn btn-purple flex items-center gap-2"
+          >
+            <i class="fa fa-phone"></i> Call
+          </a>
+          <a
+            href="https://wa.me/911234567890"
+            target="_blank"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl"
+            style="background-color: #25d366; color: white; font-weight: 600"
+          >
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+        <button
+          id="closePopup"
+          class="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-xl"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const flipBtn = document.getElementById("flipBtn");
+      const flipContainer = document.getElementById("flipContainer");
+      const colorCircles = document.querySelectorAll(".color-circle");
+      const tshirtFront = document.getElementById("tshirtFront");
+      const tshirtBack = document.getElementById("tshirtBack");
+      const uploadBtn = document.getElementById("uploadBtn");
+      const imageInput = document.getElementById("imageInput");
+      const imagePlaceholder = document.getElementById("imagePlaceholder");
+      const uploadedImageFront = document.getElementById("uploadedImageFront");
+      const uploadedImageBack = document.getElementById("uploadedImageBack");
+      const resizeHandleFront = document.getElementById("resizeHandleFront");
+      const resizeHandleBack = document.getElementById("resizeHandleBack");
+
+      const addTextBtn = document.getElementById("addTextBtn");
+      const popupOverlay = document.getElementById("popupOverlay");
+      const closePopup = document.getElementById("closePopup");
+
+      addTextBtn.addEventListener("click", () =>
+        popupOverlay.classList.remove("hidden")
+      );
+      closePopup.addEventListener("click", () =>
+        popupOverlay.classList.add("hidden")
+      );
+      popupOverlay.addEventListener("click", (e) => {
+        if (e.target === popupOverlay) popupOverlay.classList.add("hidden");
+      });
+
+      let activeSide = "front";
+      let isDragging = false,
+        isResizing = false,
+        startX,
+        startY,
+        startWidth,
+        startHeight,
+        startLeft,
+        startTop;
+
+      flipBtn.addEventListener("click", () => {
+        flipContainer.classList.toggle("flip-active");
+        activeSide = flipContainer.classList.contains("flip-active")
+          ? "back"
+          : "front";
+        refreshPlaceholder();
+      });
+
+      colorCircles.forEach((circle) => {
+        circle.addEventListener("click", () => {
+          tshirtFront.style.backgroundImage = `url('${circle.dataset.front}')`;
+          tshirtBack.style.backgroundImage = `url('${circle.dataset.back}')`;
+        });
+      });
+
+      uploadBtn.addEventListener("click", () => imageInput.click());
+
+      const images = { front: [], back: [] };
+
+      imageInput.addEventListener("change", (e) => {
+        const files = Array.from(e.target.files).slice(0, 3);
+        images[activeSide] = [];
+
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (evt) => {
+            images[activeSide].push(evt.target.result);
+            refreshPlaceholder();
+            if (images[activeSide].length === 1)
+              setPreviewImage(evt.target.result);
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      function refreshPlaceholder() {
+        imagePlaceholder.innerHTML = "";
+        const current = images[activeSide];
+        if (current.length === 0) {
+          imagePlaceholder.innerHTML =
+            "<p class='text-gray-500 text-center w-full'>Upload up to 3 images for this side</p>";
+        } else {
+          current.forEach((src) => {
+            const img = document.createElement("img");
+            img.src = src;
+            img.addEventListener("click", () => setPreviewImage(src));
+            imagePlaceholder.appendChild(img);
+          });
+        }
+      }
+
+      function setPreviewImage(src) {
+        const img =
+          activeSide === "front" ? uploadedImageFront : uploadedImageBack;
+        const handle =
+          activeSide === "front" ? resizeHandleFront : resizeHandleBack;
+        img.src = src;
+        img.classList.remove("hidden");
+        handle.classList.add("visible");
+      }
+
+      function getElements() {
+        return activeSide === "front"
+          ? {
+              parent: tshirtFront,
+              img: uploadedImageFront,
+              handle: resizeHandleFront,
+            }
+          : {
+              parent: tshirtBack,
+              img: uploadedImageBack,
+              handle: resizeHandleBack,
+            };
+      }
+
+      function getEventPos(e) {
+        return e.touches && e.touches.length
+          ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+          : { x: e.clientX, y: e.clientY };
+      }
+
+      function startDrag(e) {
+        const { img, parent } = getElements();
+        isDragging = true;
+        const pos = getEventPos(e);
+        startX = pos.x;
+        startY = pos.y;
+        const rect = img.getBoundingClientRect();
+        const parentRect = parent.getBoundingClientRect();
+        startLeft = rect.left - parentRect.left;
+        startTop = rect.top - parentRect.top;
+        e.preventDefault();
+      }
+
+      function startResize(e) {
+        const { img } = getElements();
+        isResizing = true;
+        const pos = getEventPos(e);
+        startX = pos.x;
+        startY = pos.y;
+        startWidth = img.offsetWidth;
+        startHeight = img.offsetHeight;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      function handleMove(e) {
+        if (!isDragging && !isResizing) return;
+        const { img, parent } = getElements();
+        const pos = getEventPos(e);
+        const dx = pos.x - startX;
+        const dy = pos.y - startY;
+        const parentRect = parent.getBoundingClientRect();
+        const maxLeft = parentRect.width - img.offsetWidth;
+        const maxTop = parentRect.height - img.offsetHeight;
+
+        if (isDragging) {
+          let newLeft = startLeft + dx;
+          let newTop = startTop + dy;
+          newLeft = Math.max(0, Math.min(newLeft, maxLeft));
+          newTop = Math.max(0, Math.min(newTop, maxTop));
+          img.style.left = `${newLeft}px`;
+          img.style.top = `${newTop}px`;
+        } else if (isResizing) {
+          let newWidth = startWidth + dx;
+          let newHeight = startHeight + dy;
+          const rect = img.getBoundingClientRect();
+          if (rect.left + newWidth > parentRect.right)
+            newWidth = parentRect.width - (rect.left - parentRect.left);
+          if (rect.top + newHeight > parentRect.bottom)
+            newHeight = parentRect.height - (rect.top - parentRect.top);
+          img.style.width = `${newWidth}px`;
+          img.style.height = `${newHeight}px`;
+        }
+      }
+
+      function stopAction() {
+        isDragging = false;
+        isResizing = false;
+      }
+
+      document.addEventListener("mousedown", (e) => {
+        const { img, handle } = getElements();
+        if (e.target === img) startDrag(e);
+        if (e.target === handle) startResize(e);
+      });
+      document.addEventListener("mousemove", handleMove);
+      document.addEventListener("mouseup", stopAction);
+
+      document.addEventListener(
+        "touchstart",
+        (e) => {
+          const { img, handle } = getElements();
+          if (e.target === img) startDrag(e);
+          if (e.target === handle) startResize(e);
+        },
+        { passive: false }
+      );
+      document.addEventListener("touchmove", handleMove, { passive: false });
+      document.addEventListener("touchend", stopAction);
+
+
+      
+    </script>
+  </body>
+</html>
